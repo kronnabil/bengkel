@@ -6,9 +6,10 @@ $id = (int)($_GET['id'] ?? 0);
 $db = getDB();
 
 $stmt = $db->prepare("
-    SELECT ts.*, p.nama_pelanggan, p.no_plat_kendaraan, p.merk_kendaraan, u.nama as nama_mekanik
+    SELECT ts.*, p.nama_pelanggan, ken.no_plat as no_plat_kendaraan, ken.merk_kendaraan, u.nama as nama_mekanik
     FROM transaksi_servis ts
     JOIN pelanggan p ON p.id = ts.pelanggan_id
+    LEFT JOIN kendaraan ken ON ken.id = ts.kendaraan_id
     LEFT JOIN users u ON u.id = ts.mekanik_id
     WHERE ts.id = ?
 ");
